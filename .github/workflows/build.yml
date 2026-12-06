@@ -15,7 +15,7 @@ jobs:
 
       - name: Build uxtheme.dll
         run: |
-          i686-w64-mingw32-gcc -shared -o uxtheme.dll uxtheme.c -Wl,--kill-at
+          i686-w64-mingw32-gcc -shared -o uxtheme.dll uxtheme.c -Wl,--kill-at -lgdi32 -luser32
           ls -lh uxtheme.dll
 
       - name: Upload hasil
