@@ -1,0 +1,25 @@
+name: Build uxtheme.dll
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MinGW 32-bit
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-i686
+
+      - name: Build uxtheme.dll
+        run: |
+          i686-w64-mingw32-gcc -shared -o uxtheme.dll uxtheme.c -Wl,--kill-at
+          ls -lh uxtheme.dll
+
+      - name: Upload hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: uxtheme-dll
+          path: uxtheme.dll
